@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RFL | Romanian Football League</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        /* Resetare și Stiluri Generale */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            /* Paletă nouă, mai profundă și premium */
+            --bg-main: #060814;
+            --bg-card: rgba(10, 15, 30, 0.55);
+            --bg-card-hover: rgba(16, 24, 48, 0.75);
+            --blue-primary: #0055ff;
+            --blue-neon: #00d2ff;
+            --magenta-glow: rgba(255, 0, 127, 0.15);
+            --text-white: #ffffff;
+            --text-gray: #94a3b8;
+            
+            /* Culori Tricolor pentru Titlu */
+            --ro-blue: #0055ff;
+            --ro-yellow: #ffd700;
+            --ro-red: #ff3333;
+        }
+        
+        /* ✨ FUNDALUL NOU: MESH GRADIENT PREMIUM + HEX GRID */
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-main);
+            /* Degrade complex tip aură spațială */
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(0, 85, 255, 0.15) 0%, transparent 45%),
+                radial-gradient(circle at 90% 80%, rgba(255, 0, 127, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 50% 50%, #080b1a 0%, #03040a 100%);
+            background-attachment: fixed;
+            color: var(--text-white);
+            line-height: 1.6;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        /* ✨ TEXTURĂ UNICĂ: Pattern discret de tip fagure/cyber peste tot site-ul */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='49' viewBox='0 0 28 49'%3E%3Cpath fill='%2300d2ff' fill-opacity='0.02' d='M14 10.5L0 2.5v16l14 8 14-8v-16L14 10.5zm0 24.5L0 27v16l14 8 14-8v-16l-14 7.5z'/%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .container { width: 90%; max-width: 1200px; margin: 0 auto; position: relative; z-index: 2; }
+        
+        /* Header / Navigație */
+        header { 
+            background-color: rgba(4, 6, 14, 0.8); 
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05); 
+            position: sticky; top: 0; z-index: 100; 
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .navbar { display: flex; justify-content: space-between; align-items: center; padding: 18px 0; }
+        .logo { font-size: 32px; font-weight: 900; letter-spacing: 2px; background: linear-gradient(45deg, #fff, var(--blue-neon)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        nav ul { display: flex; list-style: none; gap: 24px; }
+        nav ul li a { color: var(--text-gray); text-decoration: none; font-weight: 600; transition: 0.3s; padding: 5px 10px; cursor: pointer; font-size: 15px; }
+        nav ul li a:hover, nav ul li a.active { color: var(--blue-neon); text-shadow: 0 0 15px rgba(0, 210, 255, 0.6); }
+
+        /* Schimbare Pagini */
+        .page { display: none; animation: fadeIn 0.4s ease-out; }
+        .page.active-page { display: block; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Pagina 1: Acasă */
+        .hero { padding: 150px 0; text-align: center; position: relative; }
+        .hero h1 { font-size: 58px; font-weight: 900; margin-bottom: 20px; text-transform: uppercase; letter-spacing: 1px; }
+        
+        .hero h1 .word-blue { color: var(--ro-blue); text-shadow: 0 0 40px rgba(0, 85, 255, 0.3); }
+        .hero h1 .word-yellow { color: var(--ro-yellow); text-shadow: 0 0 40px rgba(255, 215, 0, 0.3); }
+        .hero h1 .word-red { color: var(--ro-red); text-shadow: 0 0 40px rgba(255, 51, 51, 0.3); }
+
+        .hero p { font-size: 19px; color: var(--text-gray); max-width: 700px; margin: 0 auto 40px; font-weight: 400; }
+        
+        /* Butoane de Acțiune */
+        .btn-group { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; }
+        .btn { display: inline-block; padding: 15px 38px; border-radius: 8px; text-decoration: none; font-weight: 700; text-transform: uppercase; transition: 0.3s cubic-bezier(0.2, 0.8, 0.2, 1); letter-spacing: 0.5px; }
+        .btn-roblox { background-color: var(--blue-primary); color: #fff; box-shadow: 0 4px 25px rgba(0, 85, 255, 0.35); }
+        .btn-roblox:hover { background-color: #0044cc; transform: translateY(-3px); box-shadow: 0 8px 30px rgba(0, 85, 255, 0.55); }
+        .btn-discord { border: 2px solid rgba(0, 210, 255, 0.4); color: var(--blue-neon); background-color: rgba(0, 210, 255, 0.03); backdrop-filter: blur(5px); }
+        .btn-discord:hover { background-color: var(--blue-primary); border-color: var(--blue-primary); color: #fff; transform: translateY(-3px); box-shadow: 0 8px 25px rgba(0, 85, 255, 0.35); }
+
+        /* Secțiuni Generale */
+        .content-section { padding: 60px 0; }
+        .section-title { font-size: 30px; font-weight: 900; margin-bottom: 35px; border-left: 5px solid var(--blue-neon); padding-left: 18px; text-transform: uppercase; letter-spacing: 1px; text-shadow: 0 0 20px rgba(0, 210, 255, 0.25); }
+        
+        /* Pagina 2: Etape (Design Glassmorphic) */
+        .day-title { 
+            font-size: 15px; font-weight: 800; color: #fff; 
+            margin: 40px 0 20px 0; text-transform: uppercase; letter-spacing: 2px; 
+            background: linear-gradient(90deg, rgba(0, 212, 255, 0.15) 0%, transparent 100%);
+            padding: 10px 18px; border-left: 3px solid var(--blue-neon); border-radius: 0 6px 6px 0;
+        }
+        
+        .grid-matches { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 25px; margin-bottom: 20px; }
+        
+        .match-card { 
+            background: var(--bg-card); 
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            padding: 32px 28px; border-radius: 14px; 
+            border: 1px solid rgba(255, 255, 255, 0.04); 
+            text-align: center; 
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.05);
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            cursor: pointer;
+        }
+        .match-card:hover {
+            transform: translateY(-5px);
+            background: var(--bg-card-hover);
+            border-color: rgba(0, 210, 255, 0.3);
+            box-shadow: 0 15px 30px rgba(0, 210, 255, 0.12);
+        }
+        .match-status { font-size: 13px; font-weight: 800; color: #ffd700; text-transform: uppercase; margin-bottom: 14px; letter-spacing: 1px; }
+        .teams { display: flex; justify-content: space-between; align-items: center; font-size: 16px; font-weight: 800; margin: 15px 0; }
+        .score { font-size: 15px; color: var(--blue-neon); font-weight: 900; background: rgba(4, 6, 14, 0.8); padding: 6px 18px; border-radius: 6px; min-width: 65px; border: 1px solid rgba(255,255,255,0.05); }
+        .match-details { color: var(--text-gray); font-size: 13px; margin-top: 6px; font-weight: 500; }
+
+        /* Pagina 3: Tabel Clasament Ultra-Clean */
+        .table-container { 
+            background: rgba(8, 12, 28, 0.6); 
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-radius: 14px; 
+            border: 1px solid rgba(255, 255, 255, 0.05); 
+            overflow-x: auto; 
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+        }
+        table { width: 100%; border-collapse: collapse; text-align: left; }
+        th, td { padding: 20px 24px; }
+        th { background-color: rgba(4, 6, 14, 0.85); color: var(--blue-neon); font-weight: 800; text-transform: uppercase; font-size: 12px; letter-spacing: 1.5px; border-bottom: 2px solid rgba(0, 85, 255, 0.25); }
+        tr { border-bottom: 1px solid rgba(255, 255, 255, 0.02); transition: background 0.2s; }
+        tr:last-child { border: none; }
+        
+        /* Rândurile din clasament */
+        .clickable-team { cursor: pointer; }
+        .clickable-team:hover { background-color: rgba(0, 210, 255, 0.05); }
+        .clickable-team:hover td { color: #fff; }
+
+        /* Evidențiere Podium */
+        tbody tr:nth-child(1) td:first-child { color: #ffd700; font-weight: 900; text-shadow: 0 0 10px rgba(255, 215, 0, 0.4); }
+        tbody tr:nth-child(2) td:first-child { color: #c0c0c0; font-weight: 900; }
+        tbody tr:nth-child(3) td:first-child { color: #cd7f32; font-weight: 900; }
+
+        /* --- PROFILE ECHIPE --- */
+        .team-profile-section {
+            padding: 100px 0;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        .team-profile-title {
+            font-size: 52px;
+            font-weight: 900;
+            text-transform: uppercase;
+            margin-bottom: 30px;
+            letter-spacing: 2px;
+        }
+        .btn-back {
+            background-color: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-gray);
+            padding: 12px 28px;
+            font-weight: 600;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: 0.3s;
+            text-transform: uppercase;
+            font-size: 13px;
+            backdrop-filter: blur(5px);
+        }
+        .btn-back:hover {
+            border-color: var(--blue-neon);
+            color: #fff;
+            box-shadow: 0 0 20px rgba(0, 210, 255, 0.2);
+        }
+
+        /* --- DESIGN GRADIENT TEXT ECHIPE --- */
+        .team-fcsb { background: linear-gradient(to right, #ff1a1a, #0055ff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 700; }
+        .team-corvinul { background: linear-gradient(to right, #00ebff, #ffffff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 700; }
+        .team-poli-iasi { background: linear-gradient(to right, #ffffff, #0055ff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 700; }
+        .team-rapid { background: linear-gradient(to right, #800020, #ffffff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 700; }
+        .team-cfr { background: linear-gradient(to right, #ffffff, #800020); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 700; }
+        .team-chindia { background: linear-gradient(to right, #001f66, #ff1a1a); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 700; }
+        .team-farul { background: linear-gradient(to right, #0055ff, #ffffff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 700; }
+        .team-dinamo { background: linear-gradient(to right, #ff1a1a, #ffffff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 700; }
+        .team-u-cluj { background: linear-gradient(to right, #ffffff, #111111); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 700; }
+        .team-craiova { background: linear-gradient(to right, #ffffff, #00d2ff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 700; }
+
+        /* 🛠️ MODIFICARE FOOTER: Poziționat natural, cu spațiu adecvat */
+        footer { 
+            background-color: rgba(3, 4, 10, 0.9); 
+            padding: 30px 0; 
+            text-align: center; 
+            border-top: 1px solid rgba(255, 255, 255, 0.05); 
+            color: var(--text-gray); 
+            font-size: 14px; 
+            position: relative; 
+            z-index: 10;
+            margin-top: auto; /* Permite împingerea elegantă în jos dacă pagina e scurtă */
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container navbar">
+            <div class="logo">RFL</div>
+            <nav>
+                <ul>
+                    <li><a onclick="showPage('acasa')" id="nav-acasa" class="active">Acasă</a></li>
+                    <li><a onclick="showPage('etape')" id="nav-etape">Etape</a></li>
+                    <li><a onclick="showPage('clasament')" id="nav-clasament">Clasament</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div id="page-acasa" class="page active-page">
+        <section class="hero">
+            <div class="container">
+                <h1>
+                    <span class="word-blue">Romanian</span> 
+                    <span class="word-yellow">Football</span> 
+                    <span class="word-red">League</span>
+                </h1>
+                <p>Fii parte din fenomenul Ro-Soccer! Pune-ți tricoul echipei tale favorite din România, participă la drafturi, antrenează-te și câștigă titlul de campion în RFL.</p>
+                <div class="btn-group">
+                    <a href="#" target="_blank" class="btn btn-roblox">Grup Roblox</a>
+                    <a href="https://discord.gg/hjvhTkuZD 
+" target="_blank" class="btn btn-discord">Server Discord</a>                                                         
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div id="page-etape" class="page">
+        <section class="content-section">
+            <div class="container">
+                <h2 class="section-title">Program & Rezultate RFL</h2>
+                
+                <div class="day-title">Sâmbătă</div>
+                <div class="grid-matches">
+                    <div class="match-card" onclick="showMatch('Fotbal Club FCSB','team-fcsb','CSM Politehnica Iași','team-poli-iasi','🏟️ Stadion: Eugen Popescu','ETAPA 1')">
+                        <div class="match-status">Ora 20:00</div>
+                        <div class="teams"><span class="team-fcsb">Fotbal Club FCSB</span><span class="score">vs</span><span class="team-poli-iasi">CSM Politehnica Iași</span></div>
+                        <div class="match-details">🏟️ Stadion: Eugen Popescu</div>
+                        <div class="match-details" style="color: var(--blue-neon); font-size: 11px; font-weight:700; margin-top:10px;">ETAPA 1</div>
+                    </div>
+                    <div class="match-card" onclick="showMatch('FC Dinamo 1948','team-dinamo','AFC Chindia Târgoviște','team-chindia','🏟️ Stadion: Dr. Constantin Rădulescu','ETAPA 1')">
+                        <div class="match-status">Ora 21:30</div>
+                        <div class="teams"><span class="team-dinamo">FC Dinamo 1948</span><span class="score">vs</span><span class="team-chindia">AFC Chindia Târgoviște</span></div>
+                        <div class="match-details">🏟️ Stadion: Dr. Constantin Rădulescu</div>
+                        <div class="match-details" style="color: var(--blue-neon); font-size: 11px; font-weight:700; margin-top:10px;">ETAPA 1</div>
+                    </div>
+                </div>
+
+                <div class="day-title">Duminică</div>
+                <div class="grid-matches">
+                    <div class="match-card" onclick="showMatch('FC Universitatea Cluj','team-u-cluj','Universitatea Craiova','team-craiova','🏟️ Stadion: Eugen Popescu','ETAPA 1')">
+                        <div class="match-status">Ora 19:00</div>
+                        <div class="teams"><span class="team-u-cluj">FC Universitatea Cluj</span><span class="score">vs</span><span class="team-craiova">Universitatea Craiova</span></div>
+                        <div class="match-details">🏟️ Stadion: Eugen Popescu</div>
+                        <div class="match-details" style="color: var(--blue-neon); font-size: 11px; font-weight:700; margin-top:10px;">ETAPA 1</div>
+                    </div>
+                    <div class="match-card" onclick="showMatch('FC CFR 1907 Cluj','team-cfr','Corvinul Hunedoara','team-corvinul','🏟️ Stadion: Dr. Constantin Rădulescu','ETAPA 1')">
+                        <div class="match-status">Ora 21:00</div>
+                        <div class="teams"><span class="team-cfr">FC CFR 1907 Cluj</span><span class="score">vs</span><span class="team-corvinul">Corvinul Hunedoara</span></div>
+                        <div class="match-details">🏟️ Stadion: Dr. Constantin Rădulescu</div>
+                        <div class="match-details" style="color: var(--blue-neon); font-size: 11px; font-weight:700; margin-top:10px;">ETAPA 1</div>
+                    </div>
+                    <div class="match-card" onclick="showMatch('FC Rapid 1923','team-rapid','Farul Constanța','team-farul','🏟️ Stadion: Eugen Popescu','ETAPA 1')">
+                        <div class="match-status">Ora 22:00</div>
+                        <div class="teams"><span class="team-rapid">FC Rapid 1923</span><span class="score">vs</span><span class="team-farul">Farul Constanța</span></div>
+                        <div class="match-details">🏟️ Stadion: Eugen Popescu</div>
+                        <div class="match-details" style="color: var(--blue-neon); font-size: 11px; font-weight:700; margin-top:10px;">ETAPA 1</div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </div>
+
+    <div id="page-clasament" class="page">
+        <section class="content-section">
+            <div class="container">
+                <h2 class="section-title">Clasament Oficial RFL</h2>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Poz</th>
+                                <th>Echipă</th>
+                                <th>MJ</th>
+                                <th>V</th>
+                                <th>E</th>
+                                <th>Î</th>
+                                <th>Pct</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="clickable-team" onclick="showTeamProfile('chindia')">
+                                <td style="font-weight:700;">1</td>
+                                <td><span class="team-chindia">AFC Chindia Târgoviște</span></td>
+                                <td>0</td><td>0</td><td>0</td><td>0</td>
+                                <td style="color:var(--blue-neon); font-weight:800;">0</td>
+                            </tr>
+                            <tr class="clickable-team" onclick="showTeamProfile('corvinul')">
+                                <td style="font-weight:700;">2</td>
+                                <td><span class="team-corvinul">Corvinul Hunedoara</span></td>
+                                <td>0</td><td>0</td><td>0</td><td>0</td>
+                                <td style="color:var(--blue-neon); font-weight:800;">0</td>
+                            </tr>
+                            <tr class="clickable-team" onclick="showTeamProfile('poli-iasi')">
+                                <td style="font-weight:700;">3</td>
+                                <td><span class="team-poli-iasi">CSM Politehnica Iași</span></td>
+                                <td>0</td><td>0</td><td>0</td><td>0</td>
+                                <td style="color:var(--blue-neon); font-weight:800;">0</td>
+                            </tr>
+                            <tr class="clickable-team" onclick="showTeamProfile('farul')">
+                                <td style="font-weight:700;">4</td>
+                                <td><span class="team-farul">Farul Constanța</span></td>
+                                <td>0</td><td>0</td><td>0</td><td>0</td>
+                                <td style="color:var(--blue-neon); font-weight:800;">0</td>
+                            </tr>
+                            <tr class="clickable-team" onclick="showTeamProfile('cfr')">
+                                <td style="font-weight:700;">5</td>
+                                <td><span class="team-cfr">FC CFR 1907 Cluj</span></td>
+                                <td>0</td><td>0</td><td>0</td><td>0</td>
+                                <td style="color:var(--blue-neon); font-weight:800;">0</td>
+                            </tr>
+                            <tr class="clickable-team" onclick="showTeamProfile('dinamo')">
+                                <td style="font-weight:700;">6</td>
+                                <td><span class="team-dinamo">FC Dinamo 1948</span></td>
+                                <td>0</td><td>0</td><td>0</td><td>0</td>
+                                <td style="color:var(--blue-neon); font-weight:800;">0</td>
+                            </tr>
+                            <tr class="clickable-team" onclick="showTeamProfile('rapid')">
+                                <td style="font-weight:700;">7</td>
+                                <td><span class="team-rapid">FC Rapid 1923</span></td>
+                                <td>0</td><td>0</td><td>0</td><td>0</td>
+                                <td style="color:var(--blue-neon); font-weight:800;">0</td>
+                            </tr>
+                            <tr class="clickable-team" onclick="showTeamProfile('u-cluj')">
+                                <td style="font-weight:700;">8</td>
+                                <td><span class="team-u-cluj">FC Universitatea Cluj</span></td>
+                                <td>0</td><td>0</td><td>0</td><td>0</td>
+                                <td style="color:var(--blue-neon); font-weight:800;">0</td>
+                            </tr>
+                            <tr class="clickable-team" onclick="showTeamProfile('fcsb')">
+                                <td style="font-weight:700;">9</td>
+                                <td><span class="team-fcsb">Fotbal Club FCSB</span></td>
+                                <td>0</td><td>0</td><td>0</td><td>0</td>
+                                <td style="color:var(--blue-neon); font-weight:800;">0</td>
+                            </tr>
+                            <tr class="clickable-team" onclick="showTeamProfile('craiova')">
+                                <td style="font-weight:700;">10</td>
+                                <td><span class="team-craiova">Universitatea Craiova</span></td>
+                                <td>0</td><td>0</td><td>0</td><td>0</td>
+                                <td style="color:var(--blue-neon); font-weight:800;">0</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div id="page-team-chindia" class="page">
+        <div class="team-profile-section">
+            <h1 class="team-profile-title team-chindia">AFC Chindia Târgoviște</h1>
+            <button class="btn-back" onclick="showPage('clasament')">⬅️ Înapoi la Clasament</button>
+        </div>
+    </div>
+
+    <div id="page-team-corvinul" class="page">
+        <div class="team-profile-section">
+            <h1 class="team-profile-title team-corvinul">Corvinul Hunedoara</h1>
+            <button class="btn-back" onclick="showPage('clasament')">⬅️ Înapoi la Clasament</button>
+        </div>
+    </div>
+
+    <div id="page-team-poli-iasi" class="page">
+        <div class="team-profile-section">
+            <h1 class="team-profile-title team-poli-iasi">CSM Politehnica Iași</h1>
+            <button class="btn-back" onclick="showPage('clasament')">⬅️ Înapoi la Clasament</button>
+        </div>
+    </div>
+
+    <div id="page-team-farul" class="page">
+        <div class="team-profile-section">
+            <h1 class="team-profile-title team-farul">Farul Constanța</h1>
+            <button class="btn-back" onclick="showPage('clasament')">⬅️ Înapoi la Clasament</button>
+        </div>
+    </div>
+
+    <div id="page-team-cfr" class="page">
+        <div class="team-profile-section">
+            <h1 class="team-profile-title team-cfr">FC CFR 1907 Cluj</h1>
+            <button class="btn-back" onclick="showPage('clasament')">⬅️ Înapoi la Clasament</button>
+        </div>
+    </div>
+
+    <div id="page-team-dinamo" class="page">
+        <div class="team-profile-section">
+            <h1 class="team-profile-title team-dinamo">FC Dinamo 1948</h1>
+            <button class="btn-back" onclick="showPage('clasament')">⬅️ Înapoi la Clasament</button>
+        </div>
+    </div>
+
+    <div id="page-team-rapid" class="page">
+        <div class="team-profile-section">
+            <h1 class="team-profile-title team-rapid">FC Rapid 1923</h1>
+            <button class="btn-back" onclick="showPage('clasament')">⬅️ Înapoi la Clasament</button>
+        </div>
+    </div>
+
+    <div id="page-team-u-cluj" class="page">
+        <div class="team-profile-section">
+            <h1 class="team-profile-title team-u-cluj">FC Universitatea Cluj</h1>
+            <button class="btn-back" onclick="showPage('clasament')">⬅️ Înapoi la Clasament</button>
+        </div>
+    </div>
+
+    <div id="page-team-fcsb" class="page">
+        <div class="team-profile-section">
+            <h1 class="team-profile-title team-fcsb">Fotbal Club FCSB</h1>
+            <button class="btn-back" onclick="showPage('clasament')">⬅️ Înapoi la Clasament</button>
+        </div>
+    </div>
+
+    <div id="page-team-craiova" class="page">
+        <div class="team-profile-section">
+            <h1 class="team-profile-title team-craiova">Universitatea Craiova</h1>
+            <button class="btn-back" onclick="showPage('clasament')">⬅️ Înapoi la Clasament</button>
+        </div>
+    </div>
+
+    <div id="page-match" class="page">
+        <section class="content-section">
+            <div class="container">
+                <h2 class="section-title" id="match-title">Detalii Meci</h2>
+                <div id="match-info" style="color:var(--text-gray); font-size:16px; margin-top:12px;"></div>
+                <div style="margin-top:18px;"><button class="btn-back" onclick="showPage('etape')">⬅️ Înapoi la Etape</button></div>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 RFL - Romanian Football League.</p>
+        </div>
+    </footer>
+
+    <script>
+        function showPage(pageId) {
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => page.classList.remove('active-page'));
+
+            const navLinks = document.querySelectorAll('nav ul li a');
+            navLinks.forEach(link => link.classList.remove('active'));
+
+            document.getElementById('page-' + pageId).classList.add('active-page');
+            
+            const mainNavLink = document.getElementById('nav-' + pageId);
+            if (mainNavLink) {
+                mainNavLink.classList.add('active');
+            } else {
+                document.getElementById('nav-clasament').classList.add('active');
+            }
+        }
+
+        function showTeamProfile(teamId) {
+            showPage('team-' + teamId);
+        }
+
+        function showMatch(teamA, teamAClass, teamB, teamBClass, stadium, etapa) {
+            const titleEl = document.getElementById('match-title');
+            const infoEl = document.getElementById('match-info');
+            if (titleEl) titleEl.innerHTML = '<span class="' + teamAClass + '">' + teamA + '</span> <span style="color: var(--blue-neon); font-weight:900; margin:0 8px;">vs</span> <span class="' + teamBClass + '">' + teamB + '</span>';
+            if (infoEl) infoEl.innerHTML = '<div>' + stadium + '</div><div style="color: var(--blue-neon); font-weight:700; margin-top:8px;">' + etapa + '</div>';
+            showPage('match');
+        }
+    </script>
+
+</body>
+</html>
